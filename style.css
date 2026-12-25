@@ -931,72 +931,115 @@ section{
   gap: 12px;
   margin: 16px 0 24px;
 }
-.gallery-grid {
+.gallery-collection {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 20px;
+  gap: 36px;
   margin-bottom: 48px;
 }
+.gallery-album {
+  min-width: 0;
+}
+.gallery-album-title {
+  margin: 0 0 14px;
+  color: var(--accent);
+  font-size: clamp(17px, 2.1vw, 21px);
+  line-height: 1.5;
+  font-weight: 700;
+}
+.gallery-photo-grid,
+.gallery-single-row {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  align-items: start;
+}
+/* 同じ高さに近づけるため、横長・縦長写真の列幅を個別に設定 */
+.gallery-photo-grid--marathon {
+  grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+}
+.gallery-single-row--final {
+  grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+}
+.gallery-photo-grid--london {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.gallery-sports-grid {
+  display: grid;
+  gap: 12px;
+}
+.gallery-single-row--sports-mixed {
+  grid-template-columns: minmax(0, 16fr) minmax(0, 9fr);
+}
+.gallery-photo-grid--bbq {
+  grid-template-columns: minmax(0, 1.333333fr) minmax(0, 1.333333fr) minmax(0, 1.776199fr);
+}
+/* 沖縄: 2枚の縦長写真と、2枚を重ねた横長写真 */
+.gallery-photo-grid--okinawa {
+  grid-template-columns: repeat(2, minmax(0, 1fr)) minmax(0, .86fr);
+}
+.gallery-photo-stack {
+  display: grid;
+  gap: 12px;
+}
 .gallery-card {
+  min-width: 0;
   margin: 0;
   border: 1px solid var(--line);
-  border-radius: 16px;
+  border-radius: 12px;
   overflow: hidden;
   background: var(--surface);
 }
-.gallery-image-placeholder {
-  aspect-ratio: 4 / 3;
-  display: grid;
-  place-items: center;
-  color: var(--muted);
-  background: var(--accent-weak);
-  font-size: 14px;
-}
+/* 元画像の縦横比を維持し、写真をトリミングしない */
 .gallery-card img {
   display: block;
   width: 100%;
-  aspect-ratio: 4 / 3;
-  object-fit: cover;
+  height: auto;
 }
 .gallery-card figcaption {
-  padding: 10px 14px 14px;
-  font-size: 14px;
+  padding: 10px 14px 12px;
   color: var(--muted);
+  font-size: 14px;
+  line-height: 1.5;
 }
-@media (max-width: 800px) {
-  .gallery-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.gallery-single-row figcaption {
+  color: var(--accent);
+  font-weight: 600;
 }
-@media (max-width: 480px) {
-  .gallery-grid { grid-template-columns: 1fr; }
+/* ハーフマラソン: 2枚の画像の実表示の高さを揃える */
+@media (min-width: 521px) {
+  .gallery-photo-grid--marathon {
+    align-items: stretch;
+  }
+  .gallery-photo-grid--marathon .gallery-card,
+  .gallery-single-row--final .gallery-card,
+  .gallery-single-row--sports-mixed .gallery-card,
+  .gallery-photo-grid--bbq .gallery-card {
+    border: 0;
+    outline: 1px solid var(--line);
+    outline-offset: -1px;
+  }
+  .gallery-photo-grid--marathon .gallery-card img {
+    height: 100%;
+    object-fit: contain;
+  }
 }
-
-
-
-/* ===== GALLERY: 2列レイアウト ===== */
-
-.gallery-grid {
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-}
-
-/* 横長写真は2列分を使用 */
-.gallery-wide {
-  grid-column: span 2;
-}
-
-/* 写真の縦横比を維持 */
-.gallery-card img {
-  width: 100%;
-  height: auto;
-  aspect-ratio: auto;
-  object-fit: contain;
-}
-
-/* スマートフォンでも2列を維持 */
-@media (max-width: 480px) {
-  .gallery-grid {
+@media (max-width: 720px) {
+  .gallery-collection { gap: 28px; }
+  .gallery-photo-grid--okinawa {
     grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .gallery-photo-grid--okinawa .gallery-photo-stack {
+    display: contents;
+  }
+}
+@media (max-width: 520px) {
+  .gallery-collection { gap: 24px; }
+  .gallery-photo-grid,
+  .gallery-single-row {
+    grid-template-columns: minmax(0, 1fr);
     gap: 10px;
   }
+  .gallery-card figcaption { padding: 10px 12px; }
 }
 
 
