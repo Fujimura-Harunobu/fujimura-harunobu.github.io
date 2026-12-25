@@ -957,11 +957,8 @@ section{
 .gallery-photo-grid--marathon {
   grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
 }
-.gallery-single-row--final {
+.gallery-single-row--germany {
   grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
-}
-.gallery-photo-grid--london {
-  grid-template-columns: repeat(2, minmax(0, 1fr));
 }
 .gallery-sports-grid {
   display: grid;
@@ -970,12 +967,19 @@ section{
 .gallery-single-row--sports-mixed {
   grid-template-columns: minmax(0, 16fr) minmax(0, 9fr);
 }
-.gallery-photo-grid--bbq {
-  grid-template-columns: minmax(0, 1.333333fr) minmax(0, 1.333333fr) minmax(0, 1.776199fr);
+.gallery-photo-grid--bbq-top {
+  grid-template-columns: minmax(0, 16fr) minmax(0, 9fr);
 }
-/* 沖縄: 2枚の縦長写真と、2枚を重ねた横長写真 */
+.gallery-photo-grid--bbq-bottom {
+  grid-template-columns: minmax(0, 1.333333fr) minmax(0, 1.776199fr);
+}
+/* ロンドン・沖縄: 2枚の縦長写真と、2枚を重ねた横長写真 */
 .gallery-photo-grid--okinawa {
   grid-template-columns: repeat(2, minmax(0, 1fr)) minmax(0, .86fr);
+}
+/* ロンドンはキャプションを含む高さが揃うよう、右列を調整 */
+.gallery-photo-grid--london {
+  grid-template-columns: repeat(2, minmax(0, 1fr)) minmax(0, calc(30.76923% - 33.54px));
 }
 .gallery-photo-stack {
   display: grid;
@@ -1011,7 +1015,7 @@ section{
     align-items: stretch;
   }
   .gallery-photo-grid--marathon .gallery-card,
-  .gallery-single-row--final .gallery-card,
+  .gallery-single-row--germany .gallery-card,
   .gallery-single-row--sports-mixed .gallery-card,
   .gallery-photo-grid--bbq .gallery-card {
     border: 0;
@@ -1025,9 +1029,11 @@ section{
 }
 @media (max-width: 720px) {
   .gallery-collection { gap: 28px; }
+  .gallery-photo-grid--london,
   .gallery-photo-grid--okinawa {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
+  .gallery-photo-grid--london .gallery-photo-stack,
   .gallery-photo-grid--okinawa .gallery-photo-stack {
     display: contents;
   }
