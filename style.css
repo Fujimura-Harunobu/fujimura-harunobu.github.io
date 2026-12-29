@@ -132,8 +132,11 @@ body{
 }
 
 .chip{
+  -webkit-appearance: none;
+  appearance: none;
   border: 1px solid var(--line);
   background: #fff;
+  color: var(--accent);
   border-radius: 999px;
   padding: 6px 10px;
   font-size: 13px;
